@@ -1,0 +1,159 @@
+# ಕ್ರಿಸ್ಮಸ್ ಹಾಡುಗಳು - Christmas songbook
+
+Sixteen Kannada Christmas songs with guitar chords, rebuilt from a phone scan of a printed booklet.
+
+Each song is a small text file in [songs/](songs/).
+One command turns them into a single self-contained page, [songbook.html](songbook.html), that works on a phone, a laptop and on paper.
+
+## Open it
+
+The book is live at <https://nuthanchandra.github.io/christmas-songbook/>, which is the easiest way to use it on a phone.
+Every push to `main` runs the tests, rebuilds the page and republishes it.
+
+To use it without a connection, open [songbook.html](songbook.html) in any browser.
+It is one file with the fonts built in, so it works offline and can be sent to a phone as is.
+[songbook.pdf](songbook.pdf) is the same book as a 6 page A4 printout.
+
+What the page can do:
+
+| You want to | Do this |
+|---|---|
+| Find a song | Type in the search box: a song number, part of the title, any words from the lyrics, or the romanised name (for example `yesu`). Press `/` to jump to the box. |
+| Change the key | Use `Key - +` on a song. Every chord in that song moves by a semitone per click. |
+| Play with a capo | Use `Capo - +`. The chords change to the shapes you finger with the capo on that fret, and the key stays the same. |
+| Sing without chords | The note button in the top bar hides and shows all chords. |
+| Read from a distance | The small and large `A` buttons change the lyric size. |
+| Switch light and dark | The sun or moon button. It follows your device until you choose. |
+| Print or save a PDF | The printer button, or the browser's own Print. |
+
+Your key, capo, text size and theme choices are remembered on that device.
+Printing uses whatever is on screen: the keys you picked, and only the songs that match your search.
+That makes it easy to print a set list in the right keys.
+
+## Add a new song
+
+```bash
+python3 build.py new silent-night
+```
+
+This creates `songs/17-silent-night.cho` from the template, using the next free song number.
+Open that file, replace the sample lines with your song, then rebuild:
+
+```bash
+python3 build.py
+```
+
+Refresh `songbook.html` and the song is in the book and in the contents.
+To refresh the PDF as well:
+
+```bash
+python3 build.py pdf
+```
+
+You need Python 3.11 or newer and nothing else.
+The `pdf` command additionally needs Chrome, Chromium or Edge installed.
+
+To remove a song, delete its file and rebuild.
+To reorder songs, rename the files: the number at the start of the file name is the song number.
+
+## How a song file is written
+
+Song files use the [ChordPro](https://www.chordpro.org/) format, so they also open in other chord apps.
+This is all of [songs/_template.cho](songs/_template.cho):
+
+```text
+{title: ಹಾಡಿನ ಶೀರ್ಷಿಕೆ}
+{key: D}
+
+{start_of_chorus}
+[D]ಪಲ್ಲವಿಯ ಮೊದಲ [G]ಸಾಲು
+[A]ಪಲ್ಲವಿಯ ಎರಡನೇ [D]ಸಾಲು (2)
+{end_of_chorus}
+
+{start_of_verse}
+[D]ಮೊದಲ ಚರಣದ ಮೊದಲ [Bm]ಸಾಲು
+[G]ಮೊದಲ ಚರಣದ ಎರಡನೇ [A]ಸಾಲು
+{end_of_verse}
+{chorus: ಪಲ್ಲವಿಯ ಮೊದಲ}
+```
+
+| Write this | To get this |
+|---|---|
+| `{title: ...}` | The song title, shown on the song and in the contents. |
+| `{key: D}` | The key the chords are written in. Optional, but it makes the `Key` control show real key names. |
+| `{capo: 2}` | A capo position the song starts with. Optional. |
+| `[D]` before a letter | The chord D above that letter. |
+| `{start_of_chorus}` ... `{end_of_chorus}` | A chorus, shown highlighted. |
+| `{start_of_verse}` ... `{end_of_verse}` | A verse. Verses are numbered automatically. |
+| `{start_of_bridge}` ... `{end_of_bridge}` | A bridge or second refrain. |
+| `{chorus: first words}` | The "back to the chorus" cue under the section before it. |
+| `(2)` at the end of a line | A repeat mark. |
+| A line that is only chords, like `[E] [A] [B7]` | An instrumental chord row. |
+| `{comment: ...}` between sections | A short visible note, such as "slow down here". |
+| A line starting with `#` | A private note. It never appears in the book. |
+
+Lines outside any section are shown as a plain stanza, which suits short songs with no verses.
+
+### Placing chords in Kannada text
+
+A chord goes between letters, never inside one.
+A Kannada letter is often several keystrokes: a consonant, a joiner, a vowel sign.
+`ದಿನದ[G]ಲ್ಲಿ` is right.
+`ದಿನದಲ್[G]ಲಿ` splits the letter ಲ್ಲಿ in two and would render broken.
+You do not have to check this by eye: `python3 build.py` warns about it and tells you the file and line.
+
+The build also warns about a missing `{end_of_...}`, a misspelled directive, and anything in square brackets that is not a chord.
+Warnings do not stop the build.
+`python3 build.py --strict` does stop on them, which is useful before sharing the book.
+
+## Change the look or the wording
+
+| File | What it controls |
+|---|---|
+| [songbook.toml](songbook.toml) | Book title, subtitle, and the words used on the page (ಹಾಡು, ಪರಿವಿಡಿ, ಪಲ್ಲವಿ). |
+| [theme/songbook.css](theme/songbook.css) | Colours, sizes and the print layout. The two colour blocks at the top are the light and dark themes. |
+| [theme/page.html](theme/page.html) | The page skeleton: top bar, cover, contents. |
+| [theme/songbook.js](theme/songbook.js) | Search, transposing, capo and the display buttons. |
+| [theme/fonts/](theme/fonts/) | Noto Serif Kannada, embedded into the page at build time. |
+
+`songbook.html` and `songbook.pdf` are generated.
+Edit the files above and rebuild instead of editing them by hand.
+
+## Where the songs came from
+
+The lyrics and chords were transcribed from a three page scan, "Christmas songs with chords".
+The lyrics follow the print as it is, including its spelling.
+That includes one odd letter in song 5: the hum line of verse 2 is printed ಅ...ಅ...ಅ...ಆ...ಅ... with an ಆ in fourth place.
+Three lines that the narrow printed column had wrapped mid-phrase were joined back into one line (song 9 verse 1, song 12 chorus, song 13 chorus).
+Song titles are the first line of each song, because the print only numbers them.
+The `{key: ...}` lines are inferred from the chords, they are not in the scan.
+
+Only songs 3, 4, 5, 6, 11 and 16 have chords in the scan.
+The other ten are lyrics only, ready for chords to be added.
+
+The chords are handwritten, and a few could be read more than one way.
+They are kept as written and marked with a `# Scan check` note in the song file:
+
+| Song | Where | As transcribed | Could also be |
+|---|---|---|---|
+| 3 | Verses 1 and 2, second chord | `B` | `Bm`, which is what the chorus has at the matching spot. |
+| 5 | Verses 1 and 2, over ಕಾಯುವಾಗ and ಜನನ | `F#` | `F#m`, which is what the chorus has. The one in verse 2 carries a small extra mark. |
+| 5 | Verse 2, first chord | `D/Bm` | Written as `D\|Bm`, read as "D or Bm". |
+| 6 | Verse 1, line 1 | one `A` over ಲೋಕದಿ | Two `A` marks are written there, the first heavily overwritten. |
+| 6 | Verse 1, line 2, over ಸಮಾಧಾನ | `E` | `G`. |
+| 16 | Line 2, over ಸಾರು | `Am` then `B7` | The `B7` could be a `D7`, and the two are squeezed together so the exact syllables are a best reading. |
+
+To change one, edit the chord in the song file and rebuild.
+
+## Tests
+
+```bash
+python3 -m unittest -v
+```
+
+The tests cover the song file parser, chord placement checks, the page output, and that every song in `songs/` and the template build without warnings.
+
+## Licence note
+
+The embedded font is Noto Serif Kannada, used under the SIL Open Font License 1.1.
+The licence text is in [theme/fonts/OFL.txt](theme/fonts/OFL.txt).
