@@ -10,7 +10,7 @@ from unittest import mock
 
 import build
 
-ZWNJ = "\u200c"
+ZWNJ, ZWJ = "\u200c", "\u200d"
 
 
 def song(text: str, name: str = "01-test.cho") -> build.Song:
@@ -131,6 +131,83 @@ class ParseSongTest(unittest.TestCase):
                 song("{title: T}\nx\n", name=bad)
 
 
+class CheckTest(unittest.TestCase):
+    def test_letters_split_only_where_a_chord_may_go(self):
+        self.assertEqual(build.letters(f"ಕ್ರಿಸ್{ZWNJ}ಮಸ್"), ["ಕ್ರಿ", f"ಸ್{ZWNJ}", "ಮ", "ಸ್"])
+        self.assertEqual(build.letters(f"ತೋರ{ZWJ}್ಯಾನು"), ["ತೋ", f"ರ{ZWJ}್ಯಾ", "ನು"])
+        self.assertEqual(build.letters("ದಿನದಲ್ಲಿ"), ["ದಿ", "ನ", "ದ", "ಲ್ಲಿ"])
+        self.assertEqual(build.letters("Hi"), ["H", "i"])
+        self.assertEqual(build.letters(""), [])
+
+    def test_invisible_characters_warn(self):
+        for bad, expected in (
+            ("ಯೇಸು\u200bಕ್ರಿಸ್ತ", "invisible character U+200B"),
+            ("ಯೇಸು\u00a0ಕ್ರಿಸ್ತ", "no-break space"),
+            ("ಯೇಸು\tಕ್ರಿಸ್ತ", "tab character"),
+            (f"ಯೇಸು{ZWNJ} ಕ್ರಿಸ್ತ", "invisible joiner U+200C"),
+            ("ಯೇಸು\ufeff", "invisible character U+FEFF"),
+        ):
+            parsed = song(f"{{title: T}}\n{bad}\n")
+            self.assertEqual(len(parsed.warnings), 1, bad)
+            self.assertIn(f"01-test.cho:2: {expected}", parsed.warnings[0])
+
+    def test_joiners_next_to_a_virama_are_fine(self):
+        parsed = song(f"{{title: T}}\nಕ್ರಿಸ್{ZWNJ}ಮಸ್ ತೋರ{ZWJ}್ಯಾನು\n")
+        self.assertEqual(parsed.warnings, [])
+
+    def test_scan_check_comments_are_collected_as_notes(self):
+        parsed = song("{title: T}\n# plain comment\n# Scan check: B could be Bm.\n# It is smudged.\n\n# another comment\nx\n")
+        self.assertEqual(parsed.notes, ["01-test.cho:3: Scan check: B could be Bm. It is smudged."])
+        self.assertEqual(parsed.warnings, [])
+
+    def hints(self, key: str, chords: str) -> list[str]:
+        line = "".join(f"[{chord}]x " for chord in chords.split())
+        return build.key_hints(song(f"{{title: T}}\n{{key: {key}}}\n{line}\n"))
+
+    def test_chords_of_the_key_give_no_hints(self):
+        self.assertEqual(self.hints("D", "D Em F#m G A A7 Bm C#dim Dsus4 D/F# Gmaj7 Asus"), [])
+        self.assertEqual(self.hints("Em", "Em F#dim G Am Bm B B7 C D Em7"), [])
+        self.assertEqual(self.hints("Bb", "Bb Cm Dm Eb F Gm"), [])
+
+    def test_chords_outside_the_key_give_one_hint_each(self):
+        hints = self.hints("D", "D F# G F# C")
+        self.assertEqual(len(hints), 2)
+        self.assertIn("01-test.cho:3: [F#] is unusual in the key of D (F#m is the usual chord on that note), used 2 times", hints[0])
+        self.assertIn("[C] is unusual in the key of D (its root note is not in that key)", hints[1])
+        self.assertIn("Bm or B is the usual chord", self.hints("Em", "Bdim")[0])
+
+    def test_no_key_means_no_hints(self):
+        self.assertEqual(build.key_hints(song("{title: T}\n[F#]x [C]y\n")), [])
+        self.assertEqual(self.hints("H", "F#"), [])
+
+    def test_duplicates_are_found_by_their_opening_words(self):
+        first = song("{title: A}\n[D]ಆ ಒಂದು ದಿನದಲ್ಲಿ ಆ ಒಂದು ಬೆಳಕಿನಲ್ಲಿ\nಬೇತ್ಲೆಹೇಮಿನಲ್ಲಿ ಯೇಸು ಜನಿಸಿದನು\n", "01-one.cho")
+        again = song("{title: B}\nಆ ಒಂದು ದಿನದಲ್ಲಿ, ಆ ಒಂದು ಬೆಳಕಿನಲ್ಲಿ\nಬೇತ್ಲೆಹೇಮಿನಲ್ಲಿ ಯೇಸು ಜನಿಸಿದನು (2)\nextra\n", "02-two.cho")
+        other = song("{title: C}\nಜಯ ಜಯ ಮೆಸ್ಸೀಯನಿಗೆ ಜಯ ಜಯ ಹೊಸ್ಸೀಯನಿಗೆ\nಈ ಶುಭ ದಿನದೊಳ್ ದಾವೀದ ಪುರದೊಳ್\n", "03-three.cho")
+        self.assertEqual(build.find_duplicates([first, again, other]), [(first, again)])
+
+    def test_bundled_songs_have_no_duplicates(self):
+        self.assertEqual(build.find_duplicates(build.load_songs()), [])
+
+    def test_check_command_fails_only_on_warnings(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("builtins.print") as printed:
+            good = Path(tmp, "01-good.cho")
+            good.write_text("{title: T}\n{key: D}\n# Scan check: unsure\n[D]one [F#]two\n", encoding="utf-8")
+            bad = Path(tmp, "02-bad.cho")
+            bad.write_text("{title: T}\nದ[G]ಿನ\n", encoding="utf-8")
+            self.assertEqual(build.check([str(good)]), 0)
+            lines = [call.args[0] for call in printed.call_args_list]
+            self.assertTrue(any(line.startswith("hint: 01-good.cho:4: [F#]") for line in lines))
+            self.assertTrue(any(line.startswith("note: 01-good.cho:3: Scan check") for line in lines))
+            self.assertEqual(build.check([str(good), str(bad)]), 1)
+            with self.assertRaises(build.SongError):
+                build.check([str(Path(tmp, "missing.cho"))])
+
+    def test_check_command_passes_on_the_bundled_songs(self):
+        with mock.patch("builtins.print"):
+            self.assertEqual(build.check([]), 0)
+
+
 class RenderTest(unittest.TestCase):
     def render(self, raw: str) -> str:
         return build.render_line(build.parse_line(raw)[0])
@@ -216,7 +293,7 @@ class BookTest(unittest.TestCase):
             Path(songs_dir, "07-old.cho").write_text("{title: T}\nx\n", encoding="utf-8")
             with mock.patch.multiple(
                 build, ROOT=Path(tmp), SONGS_DIR=songs_dir, TEMPLATE=songs_dir / "_template.cho"
-            ), mock.patch.object(build.load_songs, "__defaults__", (songs_dir,)), mock.patch("builtins.print"):
+            ), mock.patch("builtins.print"):
                 self.assertEqual(build.new_song("Silent Night!"), 0)
             created = songs_dir / "08-silent-night.cho"
             self.assertTrue(created.exists())

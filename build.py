@@ -6,6 +6,8 @@ Usage:
     python3 build.py --strict        same, but fail if any song has a warning
     python3 build.py new my-song     start a new song from songs/_template.cho
     python3 build.py pdf             build, then save songbook.pdf (needs Chrome, Chromium or Edge)
+    python3 build.py check [FILE..]  lint the songs (or just the given files) without building
+    python3 build.py letters TEXT    show where chords may go in a word: between letters, never inside one
 
 Only the Python standard library is used (Python 3.11 or newer).
 """
@@ -14,7 +16,9 @@ from __future__ import annotations
 
 import argparse
 import base64
+import difflib
 import html
+import itertools
 import re
 import shutil
 import subprocess
@@ -54,6 +58,9 @@ REPEAT = re.compile(r"\s*\((\d+)\)\s*$")
 _CHORD = r"[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|-)?\d*(?:(?:maj|sus|add|b|#|\+|-)\d+)*"
 CHORD_OK = re.compile(rf"^{_CHORD}(?:/{_CHORD})?$")
 FILE_NAME = re.compile(r"^(\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)$")
+# A private "# Scan check: ..." line records a reading of the source that could go
+# more than one way. `check` lists these so they are not forgotten.
+SCAN_NOTE = re.compile(r"^#\s*scan check\b", re.IGNORECASE)
 
 ALIASES = {
     "t": "title",
@@ -115,6 +122,8 @@ class Song:
     capo: int = 0
     blocks: list[Block] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)  # "# Scan check" comments
+    chord_lines: list[tuple[int, str]] = field(default_factory=list)  # (line number, chord)
 
     @property
     def lines(self) -> list[Line]:
@@ -144,6 +153,38 @@ def splits_cluster(before: str, after: str) -> bool:
     if unicodedata.category(nxt) in ("Mn", "Mc", "Me") or nxt in (ZWNJ, ZWJ):
         return True
     return unicodedata.combining(prev) == 9 or prev == ZWJ  # 9 = virama
+
+
+def letters(text: str) -> list[str]:
+    """Split text into visible letters. A chord may go between any two of them."""
+    parts: list[str] = []
+    start = 0
+    for index in range(1, len(text)):
+        if not splits_cluster(text[start:index], text[index:]):
+            parts.append(text[start:index])
+            start = index
+    if text:
+        parts.append(text[start:])
+    return parts
+
+
+def hidden_characters(line: str) -> list[str]:
+    """Problems with characters that cannot be seen, which break search and line wrapping."""
+    problems: list[str] = []
+    for index, char in enumerate(line):
+        code = f"U+{ord(char):04X}"
+        if char in (ZWNJ, ZWJ):
+            # A joiner only means something next to a virama, where it picks the letter shape.
+            around = line[max(index - 1, 0) : index] + line[index + 1 : index + 2]
+            if not any(unicodedata.combining(near) == 9 for near in around):
+                problems.append(f"invisible joiner {code} that is not next to a virama, delete it")
+        elif char == "\u00a0":
+            problems.append(f"no-break space {code}, replace it with a normal space")
+        elif char == "\t":
+            problems.append("tab character, replace it with a space")
+        elif unicodedata.category(char) in ("Cf", "Cc", "Co", "Cn"):
+            problems.append(f"invisible character {code}, delete it")
+    return list(dict.fromkeys(problems))
 
 
 def parse_line(raw: str) -> tuple[Line, list[str]]:
@@ -202,14 +243,23 @@ def parse_song(source: str, text: str) -> Song:
             song.blocks.append(current)
         current, explicit = None, False
 
+    in_note = False  # True while reading the lines of one "# Scan check" comment
     for line_no, raw in enumerate(text.lstrip("\ufeff").splitlines(), start=1):
         line = raw.strip()
         if line.startswith("#"):
+            if SCAN_NOTE.match(line):
+                song.notes.append(f"{source}:{line_no}: {line.lstrip('#').strip()}")
+                in_note = True
+            elif in_note:
+                song.notes[-1] += " " + line.lstrip("#").strip()
             continue
+        in_note = False
         if not line:
             if not explicit:
                 close()
             continue
+        for problem in hidden_characters(line):
+            warn(line_no, problem)
 
         directive = DIRECTIVE.match(line)
         if directive:
@@ -256,6 +306,7 @@ def parse_song(source: str, text: str) -> Song:
         parsed, problems = parse_line(line)
         for problem in problems:
             warn(line_no, problem)
+        song.chord_lines.extend((line_no, chord) for chord in parsed.chords)
         current.lines.append(parsed)
 
     if explicit and current is not None:
@@ -275,17 +326,95 @@ def parse_song(source: str, text: str) -> Song:
     return song
 
 
-def load_songs(directory: Path = SONGS_DIR) -> list[Song]:
+def load_songs(directory: Path | None = None) -> list[Song]:
     songs = [
         parse_song(path.name, path.read_text(encoding="utf-8"))
-        for path in sorted(directory.glob("*.cho"))
+        for path in sorted((directory or SONGS_DIR).glob("*.cho"))
         if not path.name.startswith("_")
     ]
     songs.sort(key=lambda song: song.number)
-    for a, b in zip(songs, songs[1:]):
+    for a, b in itertools.pairwise(songs):
         if a.number == b.number:
             raise SongError(f"{a.source} and {b.source} both use song number {a.number}")
     return songs
+
+
+# ----------------------------------------------------------------- checks --
+
+PITCH = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+CHORD_ROOT = re.compile(r"^([A-G])([#b]?)(.*)$")
+# Semitones above the key note, and the kinds of chord that normally sit there.
+MAJOR_KEY = {0: ("",), 2: ("m",), 4: ("m",), 5: ("",), 7: ("",), 9: ("m",), 11: ("dim",)}
+MINOR_KEY = {0: ("m",), 2: ("dim",), 3: ("",), 5: ("m",), 7: ("m", ""), 8: ("",), 10: ("",)}
+
+
+def chord_shape(chord: str) -> tuple[int, str, str] | None:
+    """(pitch 0-11, root name, kind) of a chord; kind is "", "m", "dim" or "open"."""
+    match = CHORD_ROOT.match(chord.split("/")[0])
+    if not match:
+        return None
+    letter, accidental, rest = match.groups()
+    pitch = (PITCH[letter] + {"#": 1, "b": -1, "": 0}[accidental]) % 12
+    if rest.startswith("dim"):
+        kind = "dim"
+    elif rest.startswith(("min", "-")) or (rest.startswith("m") and not rest.startswith("maj")):
+        kind = "m"
+    elif rest.startswith(("sus", "5")):
+        kind = "open"  # neither major nor minor, so it fits either
+    else:
+        kind = ""
+    return pitch, letter + accidental, kind
+
+
+def key_hints(song: Song) -> list[str]:
+    """Chords that are unusual for the song's key.
+
+    Not mistakes as such, since songs do borrow chords, but in a transcription the
+    odd chord out is the first one to look at again: F# where the key has F#m is
+    more often a missed "m" than a borrowed chord.
+    """
+    key = chord_shape(song.key) if CHORD_OK.match(song.key) and "/" not in song.key else None
+    if key is None or key[2] not in ("", "m"):
+        return []
+    scale = MINOR_KEY if key[2] == "m" else MAJOR_KEY
+    found: dict[str, tuple[int, int, str]] = {}  # chord -> (first line, times used, what to say)
+    for line_no, chord in song.chord_lines:
+        shape = chord_shape(chord)
+        if shape is None:
+            continue
+        pitch, root, kind = shape
+        usual = scale.get((pitch - key[0]) % 12)
+        if usual is None:
+            advice = "its root note is not in that key"
+        elif kind not in usual and kind != "open":
+            advice = f"{' or '.join(root + suffix for suffix in usual)} is the usual chord on that note"
+        else:
+            continue
+        first, count, _ = found.get(chord, (line_no, 0, ""))
+        found[chord] = (first, count + 1, advice)
+    return [
+        f"{song.source}:{line_no}: [{chord}] is unusual in the key of {song.key} ({advice})"
+        + (f", used {count} times" if count > 1 else "")
+        for chord, (line_no, count, advice) in found.items()
+    ]
+
+
+def fingerprint(song: Song) -> str:
+    """The opening of the lyrics with everything but the letters removed."""
+    text = unicodedata.normalize("NFC", "".join(line.text for line in song.lines))
+    return "".join(char for char in text.lower() if unicodedata.category(char)[0] in "LMN")[:120]
+
+
+def find_duplicates(songs: list[Song]) -> list[tuple[Song, Song]]:
+    """Pairs of songs that open with (almost) the same words."""
+    prints = [(song, fingerprint(song)) for song in songs]
+    pairs = []
+    for index, (a, text_a) in enumerate(prints):
+        for b, text_b in prints[index + 1 :]:
+            long_enough = len(text_a) >= 20 and len(text_b) >= 20
+            if long_enough and difflib.SequenceMatcher(None, text_a, text_b, autojunk=False).ratio() >= 0.8:
+                pairs.append((a, b))
+    return pairs
 
 
 # -------------------------------------------------------------- rendering --
@@ -511,6 +640,44 @@ def new_song(name: str) -> int:
     return 0
 
 
+def check(files: list[str]) -> int:
+    """Lint song files without building. With no files, lint every song in songs/."""
+    book = load_songs()
+    if files:
+        paths = [Path(name) for name in files]
+        missing = [str(path) for path in paths if not path.is_file()]
+        if missing:
+            raise SongError(f"no such file: {', '.join(missing)}")
+        checked = [parse_song(path.name, path.read_text(encoding="utf-8")) for path in paths]
+        inside = {path.resolve() for path in paths}
+        others = [song for song in book if (SONGS_DIR / song.source).resolve() not in inside]
+    else:
+        checked, others = book, []
+    if not checked:
+        raise SongError(f"no song files found in {SONGS_DIR}")
+
+    warnings = [warning for song in checked for warning in song.warnings]
+    for a, b in find_duplicates(checked + others):
+        if a in checked or b in checked:
+            warnings.append(f"{a.source} and {b.source} start with the same words, is one a duplicate?")
+    hints = [hint for song in checked for hint in key_hints(song)]
+    notes = [note for song in checked for note in song.notes]
+    for label, lines in (("warning", warnings), ("hint", hints), ("note", notes)):
+        for line in lines:
+            print(f"{label}: {line}")
+    print(
+        f"Checked {len(checked)} song(s): {len(warnings)} warning(s), "
+        f"{len(hints)} hint(s) worth a second look, {len(notes)} scan-check note(s)."
+    )
+    return 1 if warnings else 0
+
+
+def show_letters(text: str) -> int:
+    for word in text.split():
+        print(" | ".join(letters(word)))
+    return 0
+
+
 BROWSERS = (
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
@@ -554,12 +721,20 @@ def main(argv: list[str] | None = None) -> int:
     new = commands.add_parser("new", help="start a new song from the template")
     new.add_argument("name", help="short name in English letters, for example silent-night")
     commands.add_parser("pdf", help="build, then save songbook.pdf using Chrome, Chromium or Edge")
+    lint = commands.add_parser("check", help="lint the songs without building")
+    lint.add_argument("files", nargs="*", help="song files to check, default: every song in songs/")
+    split = commands.add_parser("letters", help="show the letter boundaries where a chord may go")
+    split.add_argument("text", help="a word or a line of lyrics")
     args = parser.parse_args(argv)
     try:
         if args.command == "new":
             return new_song(args.name)
         if args.command == "pdf":
             return make_pdf()
+        if args.command == "check":
+            return check(args.files)
+        if args.command == "letters":
+            return show_letters(args.text)
         return build(args.strict)
     except SongError as error:
         print(f"error: {error}", file=sys.stderr)
