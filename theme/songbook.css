@@ -208,6 +208,14 @@ main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
 .sf a { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.5rem; border-radius: 8px; color: var(--muted); font-size: 0.8rem; text-decoration: none; }
 .sf a:hover { background: var(--pine-soft); color: var(--pine); }
 
+@media screen and (max-width: 54rem) {
+  .ln { overflow-wrap: anywhere; }
+  .w { display: inline-block; max-width: 100%; white-space: normal; text-indent: 0; }
+  .sg { max-width: 100%; }
+  /* Reserve room for the full chord name before wrapping the next word. */
+  .fit .ch { width: auto; }
+}
+
 @media (max-width: 40rem) {
   .brand { display: none; }
 }
@@ -237,7 +245,7 @@ main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
   }
   html { scroll-behavior: auto; }
   body { font-size: 10.5pt; }
-  .bar, .stp, .reset, .sf, .empty { display: none !important; }
+  .bar, .stp, .screen-label, .reset, .sf, .empty { display: none !important; }
   .po { display: inline-block; }
   main { max-width: none; padding: 0; }
   .cover { padding: 18mm 0 10mm; }

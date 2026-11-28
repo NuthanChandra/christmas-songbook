@@ -19,8 +19,8 @@ What the page can do:
 | You want to | Do this |
 |---|---|
 | Find a song | Type in the search box: a song number, part of the title, any words from the lyrics, or the romanised name (for example `yesu`). Press `/` to jump to the box. |
-| Change the key | Use `Key - +` on a song. Every chord in that song moves by a semitone per click. |
-| Play with a capo | Use `Capo - +`. The chords change to the shapes you finger with the capo on that fret, and the key stays the same. |
+| Change the chord shapes | Choose the key you want to play with `Shape key - +`. The chords above the lyrics show those shapes. |
+| Play with a capo | Set `Capo fret` to the fret you use. `Sounds in` shows the key the singers hear. Am shapes at fret 2 sound in Bm. |
 | Sing without chords | The note button in the top bar hides and shows all chords. |
 | Read from a distance | The small and large `A` buttons change the lyric size. |
 | Switch light and dark | The sun or moon button. It follows your device until you choose. |
@@ -127,7 +127,7 @@ This is all of [songs/_template.cho](songs/_template.cho):
 | Write this | To get this |
 |---|---|
 | `{title: ...}` | The song title, shown on the song and in the contents. |
-| `{key: D}` | The key the chords are written in. Optional, but it makes the `Key` control show real key names. |
+| `{key: D}` | The key the chords are written in. Optional, but it makes the `Shape key` control show real key names. |
 | `{capo: 2}` | A capo position the song starts with. Optional. |
 | `[D]` before a letter | The chord D above that letter. |
 | `{start_of_chorus}` ... `{end_of_chorus}` | A chorus, shown highlighted. |

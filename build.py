@@ -535,12 +535,15 @@ def stepper(kind: str, label: str, down: str, up: str) -> str:
 def render_song(song: Song, config: dict) -> str:
     tools = ""
     if song.has_chords:
-        # On screen the transpose stepper doubles as the key readout. The tags are for paper.
-        key = f'<span class="tag po">Key <b class="keyv">{esc(song.key)}</b></span>' if song.key else ""
+        key = (
+            f'<span class="tag"><span class="screen-label">Sounds in</span><span class="po">Key</span> '
+            f'<b class="keyv">{esc(song.key)}</b></span>' if song.key else ""
+        )
         tools = (
-            f'<div class="tools" lang="en">{key}<span class="tag po capotag" hidden>Capo <b class="capov">0</b></span>'
-            + stepper("t", "Key" if song.key else "Transpose", "Transpose down a semitone", "Transpose up a semitone")
-            + stepper("c", "Capo", "Capo down a fret", "Capo up a fret")
+            '<div class="tools" lang="en">'
+            + stepper("t", "Shape key" if song.key else "Transpose", "Lower chord shapes a semitone", "Raise chord shapes a semitone")
+            + stepper("c", "Capo fret", "Capo down a fret", "Capo up a fret")
+            + key + '<span class="tag po capotag" hidden>Capo <b class="capov">0</b></span>'
             + '<button type="button" class="reset" data-act="reset" hidden>Reset</button></div>'
         )
     lyrics = " ".join(line.text for line in song.lines)
