@@ -532,7 +532,9 @@ def stepper(kind: str, label: str, down: str, up: str) -> str:
     )
 
 
-def render_song(song: Song, config: dict) -> str:
+def render_song(song: Song, config: dict, display_number: int | None = None) -> str:
+    if display_number is None:
+        display_number = song.number
     tools = ""
     if song.has_chords:
         key = (
@@ -551,9 +553,9 @@ def render_song(song: Song, config: dict) -> str:
     subtitle = f'<p class="sst">{esc(song.subtitle)}</p>' if song.subtitle else ""
     body = "".join(render_block(block, config) for block in song.blocks)
     return (
-        f'<article class="song" id="song-{song.number}" data-n="{song.number}" data-q="{esc(query)}"'
+        f'<article class="song" id="song-{song.number}" data-n="{display_number}" data-q="{esc(query)}"'
         f' data-key="{esc(song.key or song.first_chord)}" data-capo="{song.capo}"{" data-keyed" if song.key else ""}>'
-        f'<header class="sh"><div class="sh-main"><span class="badge">{esc(config["song_label"])} <b>{song.number}</b></span>'
+        f'<header class="sh"><div class="sh-main"><span class="badge">{esc(config["song_label"])} <b>{display_number}</b></span>'
         f'<div><h2 class="st">{esc(song.title)}</h2>{subtitle}</div></div>{tools}</header>'
         f'<div class="body">{body}</div>'
         f'<footer class="sf"><a href="#top">{icon("up")}{esc(config["index_title"])}</a></footer></article>'
@@ -562,11 +564,11 @@ def render_song(song: Song, config: dict) -> str:
 
 def render_toc(songs: list[Song], config: dict) -> str:
     items = "".join(
-        f'<li data-n="{song.number}"><a href="#song-{song.number}"><span class="tn">{song.number}</span>'
+        f'<li data-n="{display_number}"><a href="#song-{song.number}"><span class="tn">{display_number}</span>'
         f'<span class="tt">{esc(song.title)}</span>'
         + (f'<span class="tc" title="Has chords">{icon("note")}<span class="sr">has chords</span></span>' if song.has_chords else "")
         + "</a></li>"
-        for song in songs
+        for display_number, song in enumerate(songs, start=1)
     )
     return f'<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">{esc(config["index_title"])}</h2><ol>{items}</ol></nav>'
 
@@ -582,6 +584,7 @@ def inline_fonts(css: str, fonts_dir: Path) -> str:
 
 
 def render_book(songs: list[Song], config: dict) -> str:
+    songs = sorted(songs, key=lambda song: not song.has_chords)
     fonts_css = THEME_DIR / "fonts" / "fonts.css"
     css = inline_fonts(fonts_css.read_text(encoding="utf-8"), fonts_css.parent) if fonts_css.exists() else ""
     css += (THEME_DIR / "songbook.css").read_text(encoding="utf-8")
@@ -594,7 +597,7 @@ def render_book(songs: list[Song], config: dict) -> str:
         "css": css,
         "js": (THEME_DIR / "songbook.js").read_text(encoding="utf-8"),
         "toc": render_toc(songs, config),
-        "songs": "".join(render_song(song, config) for song in songs),
+        "songs": "".join(render_song(song, config, number) for number, song in enumerate(songs, start=1)),
     }
     page = (THEME_DIR / "page.html").read_text(encoding="utf-8")
     return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match.group(1)], page)
