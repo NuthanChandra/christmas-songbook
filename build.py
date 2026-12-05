@@ -46,6 +46,7 @@ DEFAULTS = {
     "songs_label": "songs",
     "index_title": "Contents",
     "chorus_label": "Chorus",
+    "song_order": [],
 }
 
 ZWNJ, ZWJ = "\u200c", "\u200d"
@@ -584,7 +585,9 @@ def inline_fonts(css: str, fonts_dir: Path) -> str:
 
 
 def render_book(songs: list[Song], config: dict) -> str:
-    songs = sorted(songs, key=lambda song: not song.has_chords)
+    order = config["song_order"]
+    ranks = {number: index for index, number in enumerate(order)}
+    songs = sorted(songs, key=lambda song: (ranks.get(song.number, len(order)), not song.has_chords))
     fonts_css = THEME_DIR / "fonts" / "fonts.css"
     css = inline_fonts(fonts_css.read_text(encoding="utf-8"), fonts_css.parent) if fonts_css.exists() else ""
     css += (THEME_DIR / "songbook.css").read_text(encoding="utf-8")
@@ -613,6 +616,10 @@ def load_config() -> dict:
         unknown = sorted(set(loaded) - set(DEFAULTS))
         if unknown:
             raise SongError(f"{CONFIG.name}: unknown setting(s): {', '.join(unknown)}")
+        order = loaded.pop("song_order", [])
+        if not isinstance(order, list) or any(type(n) is not int for n in order) or len(set(order)) != len(order):
+            raise SongError(f"{CONFIG.name}: song_order must be a list of distinct song numbers")
+        config["song_order"] = order
         config.update({key: str(value) for key, value in loaded.items()})
     return config
 
