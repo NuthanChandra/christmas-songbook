@@ -1,25 +1,29 @@
 {title: ನನ್ನ ಯೇಸು ನನಗೆ ಉತ್ತಮ}
+{key: D}
+# Chord source: https://www.youtube.com/watch?v=cJt3skbKgrc
+# Chord Helper draft in D. The chorus returns between all three verses. Eight of nine passes give D, G, D on the opening line.
+# The final chorus line resolves A to D on all five matches. Check verse 2 at 2:32: its first two lines split across repeats and the last was located once.
 
 {start_of_chorus}
-ನನ್ನ ಯೇಸು ನನಗೆ ಉತ್ತಮ ಆತನೆಂದಿಗೂ ಬದಲಾಗನು
-ನಿನ್ನೆಯು ಈ ಹೊತ್ತು ನಾಳೆಯು ಎಂದಿಗೂ
-ಆತನೆಂದಿಗೂ ನನ್ನ ಕುರುಬ.
+[D]ನನ್ನ ಯೇಸು ನನಗೆ ಉತ್ತ[G]ಮ ಆತನೆಂದಿಗೂ ಬದಲಾಗ[D]ನು
+[D]ನಿನ್ನೆ[Em]ಯು ಈ ಹೊತ್ತು ನಾಳೆ[G]ಯು ಎಂದಿ[D]ಗೂ
+[D]ಆತ[A]ನೆಂದಿಗೂ ನನ್ನ ಕುರು[D]ಬ.
 {end_of_chorus}
 
 {start_of_verse}
-ಕಲ್ವಾರಿ ಬೆಟ್ಟದ ಕ್ರೂಜೆಯೊಳ್ ಮುಳ್ಳಿನ ಕಿರೀಟ
-ಧರಿಸಿ ನನ್ನ ಪಾಪದ ಭಾರವ ನೀಗಿಸಿದ
-ಹೊಸ ಜೀವವ ಕೊಟ್ಟವನೇ
+[D]ಕಲ್ವಾರಿ ಬೆಟ್ಟದ ಕ್ರೂಜೆ[G]ಯೊಳ್ ಮುಳ್ಳಿನ ಕಿರೀಟ
+[D]ಧರಿಸಿ ನನ್ನ [Em]ಪಾಪದ ಭಾರವ [G]ನೀಗಿಸಿ[D]ದ
+[D]ಹೊಸ ಜೀವ[A]ವ ಕೊಟ್ಟವ[D]ನೇ
 {end_of_verse}
 
 {start_of_verse}
-ಆತ ಆದಿಯೂ ಅಂತ್ಯವೂ ದಿವ್ಯ ಪ್ರೀತಿಯ
-ಮೂಲವೂ ಹತ್ತು ಸಾವಿರಗಳಲ್ಲಿ ಅತಿ ಶ್ರೇಷ್ಠನು
-ಸ್ತುತಿ ಸ್ತೋತ್ರಕ್ಕೆ ಯೋಗ್ಯನು
+[D]ಆತ ಆದಿಯೂ ಅಂತ್ಯ[G]ವೂ ದಿವ್ಯ [A]ಪ್ರೀತಿಯ
+[G]ಮೂಲ[D]ವೂ ಹತ್ತು [Em]ಸಾವಿರಗಳಲ್ಲಿ ಅತಿ [G]ಶ್ರೇಷ್ಠ[D]ನು
+[D]ಸ್ತುತಿ [A]ಸ್ತೋತ್ರಕ್ಕೆ ಯೋಗ್ಯ[D]ನು
 {end_of_verse}
 
 {start_of_verse}
-ನನ್ನ ಸಂಕಟವು ನೀಗಿತು ಕಣ್ಣೀರೆಲ್ಲವ ತೊಳೆದ
-ಭಕ್ತರಾಜನಾಗಿ ತೋರಲ್ಪಡುವಾಗ
-ನಾನು ಆತನಂತೆ ಆಗುವೆನು.
+[D]ನನ್ನ ಸಂಕಟವು ನೀಗಿ[G]ತು ಕಣ್ಣೀರೆಲ್ಲವ ತೊಳೆ[D]ದ
+[D]ಭಕ್ತ[Em]ರಾಜನಾಗಿ ತೋ[G]ರಲ್ಪಡುವಾ[D]ಗ
+[D]ನಾನು [A]ಆತನಂತೆ ಆಗುವೆ[D]ನು.
 {end_of_verse}

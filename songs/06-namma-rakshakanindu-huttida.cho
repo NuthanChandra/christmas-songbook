@@ -1,11 +1,14 @@
 {title: ನಮ್ಮ ರಕ್ಷಕನಿಂದು ಹುಟ್ಟಿದ}
 {key: E}
+# Chord source: https://www.youtube.com/watch?v=ohXwADhCSD4
+# Chord Helper draft. The book uses E shapes. Capo 3 matches the recording in G.
+# The chorus returns after verses 1 and 2. Both passes agree on all four lines of verse 2. The first line of verse 1 keeps its printed chords; the short Halleluya line has two different readings.
 
 # The chord-only last line is handwritten under "ಹಾ....ಹಲ್ಲೆಲೂಯ (4)" in the scan.
 {start_of_chorus}
 [E]ನಮ್ಮ ರಕ್ಷಕನಿಂದು [A]ಹುಟ್ಟಿದ
-[B]ಹಲ್ಲೆಲೂಯ [E]ಹಾಡೋಣ (2)
-ಹಾ....ಹಲ್ಲೆಲೂಯ (4)
+[A]ಹಲ್ಲೆ[B]ಲೂಯ ಹಾಡೋ[E]ಣ (2)
+[E]ಹಾ....ಹಲ್ಲೆ[A]ಲೂಯ (4)
 [E] [A] [B] [E] [C#m] [F#m] [B7] [E]
 {end_of_chorus}
 
@@ -13,14 +16,14 @@
 # Scan check, line 2: the chord over "ಸಮಾಧಾನ" is read as E but could be G.
 {start_of_verse}
 ಮೇಲಣ [A]ಲೋಕದಿ ದೇವಗೆ [E]ಮಹಿಮೆ
-ಭೂಮಿ[B]ಯ ಜನರೊ[A]ಳು [E]ಸಮಾಧಾನ
-[E]ಎಂದು ದೂತರು [A]ಸಾರಿ ಹೇಳಿದರು
-ಎ[B]ಲ್ಲರಿಗೂ [E]ಶುಭವಾರ್ತೆ.
+[E]ಭೂಮಿಯ ಜನರೊಳು [B]ಸಮಾಧಾ[E]ನ
+[E]ಎಂದು ದೂತರು ಸಾರಿ [A]ಹೇಳಿದರು
+[A]ಎಲ್ಲ[B]ರಿಗೂ ಶುಭವಾ[E]ರ್ತೆ.
 {end_of_verse}
 
 {start_of_verse}
-ಕುರುಬರು ಹೋಗಿ ಬೇತ್ಲೇಹೇಮಿಗೆ
-ಕೂಸನು ಕಂಡು ನಮಿಸಿದರು
-ದೂತರು ಹೇಳಿದ ಗುರುತನು
-ಕಂಡು ದೇವನ ಸ್ತುತಿಸಿದರು.
+[E]ಕುರುಬರು [A]ಹೋಗಿ [F#m]ಬೇತ್ಲೇ[G#m]ಹೇಮಿಗೆ
+[E]ಕೂಸನು ಕಂಡು [B]ನಮಿಸಿದ[E]ರು
+[E]ದೂತರು ಹೇಳಿದ [A]ಗುರುತನು
+[A]ಕಂಡು [B]ದೇವನ ಸ್ತುತಿಸಿದ[E]ರು.
 {end_of_verse}

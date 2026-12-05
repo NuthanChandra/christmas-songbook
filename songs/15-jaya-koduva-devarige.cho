@@ -1,23 +1,27 @@
 {title: ಜಯ ಕೊಡುವ ದೇವರಿಗೆ}
+{key: D}
+# Chord source: https://www.youtube.com/watch?v=UQEzYu3rLF0
+# Chord Helper draft in D. All eight opening passes agree: D, Bm, D, G on the first line, then Em, C, A, D on the second.
+# The recording returns to the chorus after the verses. Verses 2 and 3 repeat D, G, A, D and D, F#m, A, D on both passes. The opening of verse 1 was located once.
 
 {start_of_chorus}
-ಜಯ ಕೊಡುವ ದೇವರಿಗೆ ಕೋಟಿ ಕೋಟಿ ಸ್ತೋತ್ರ
-ಜೀವ ನೀಡುವ ಯೇಸು ರಾಜನಿಗೆ ಎಂದೆಂದಿಗೂ ಸ್ತೋತ್ರ
-ಹಲ್ಲೆಲೂಯಾ ಹಲ್ಲೆಲೂಯಾ ಹಾಡುವೆ
-ಆನಂದ ಧ್ವನಿಯಿಂದ ಹೊಗಳುವೇ.
+[D]ಜಯ ಕೊಡುವ [Bm]ದೇವರಿಗೆ [D]ಕೋಟಿ ಕೋಟಿ ಸ್ತೋ[G]ತ್ರ
+[Em]ಜೀವ ನೀಡುವ ಯೇಸು [C]ರಾಜನಿಗೆ [A]ಎಂದೆಂದಿಗೂ ಸ್ತೋ[D]ತ್ರ
+[D]ಹಲ್ಲೆಲೂಯಾ ಹಲ್ಲೆಲೂಯಾ ಹಾಡು[G]ವೆ
+[A]ಆನಂದ ಧ್ವನಿಯಿಂ[D]ದ ಹೊಗಳುವೇ.
 {end_of_chorus}
 
 {start_of_verse}
-ನೀತಿಯ ಹಸ್ತದೀ ಸಹಿಸಿ ನಡೆಸುವ
-ಕರ್ತನೇ ನನ್ನ ಬಲವೂ ಹೆದರೇನೂ ಎಂದಿಗೂ
+[D]ನೀತಿಯ ಹಸ್ತ[G]ದೀ [A]ಸಹಿಸಿ ನಡೆಸು[D]ವ
+[D]ಕರ್ತನೇ ನನ್ನ [F#m]ಬಲವೂ [A]ಹೆದರೇನೂ ಎಂದಿ[D]ಗೂ
 {end_of_verse}
 
 {start_of_verse}
-ಅದ್ಭುತ ಕರ್ತನೇ ಸರ್ವ ಸೃಷ್ಟಿಗೆ ನಾಯಕನೆ
-ಯುದ್ಧ ಶೂರನೇ ಜೀವಿಸುವ ರಕ್ಷಕನೇ
+[D]ಅದ್ಭುತ ಕರ್ತ[G]ನೇ ಸರ್ವ [A]ಸೃಷ್ಟಿಗೆ ನಾಯಕ[D]ನೆ
+[D]ಯುದ್ಧ ಶೂರ[F#m]ನೇ [A]ಜೀವಿಸುವ ರಕ್ಷಕ[D]ನೇ
 {end_of_verse}
 
 {start_of_verse}
-ನಂಬಿಗಸ್ತನು ನನ್ನನ್ನು ಕಾಯುವನು
-ಪರಿಶುದ್ಧ ಆತ್ಮನಿಂದ ಅಭಿಷೇಕ ಮಾಡ್ವನು
+[D]ನಂಬಿಗಸ್ತ[G]ನು [A]ನನ್ನನ್ನು ಕಾಯುವ[D]ನು
+[D]ಪರಿಶುದ್ಧ ಆತ್ಮ[F#m]ನಿಂದ [A]ಅಭಿಷೇಕ ಮಾಡ್ವ[D]ನು
 {end_of_verse}

@@ -1,30 +1,33 @@
 {title: ನಮ್ಮ ಯೇಸು ನಮ್ಮ ಕರ್ತ}
-{key: Em}
+{key: Eb}
+{capo: 1}
+# Chord source: https://www.youtube.com/watch?v=eqrUe9sZK4w
+# Chord Helper draft in Eb. Play D shapes with capo 1. The recording sings the printed verses in the order 3, 1, 2, with the chorus between them.
+# The chorus ending split across twelve passes. The printed Em arrangement used Em, Am, D, Em there; the lyric is left open in this Eb arrangement. The middle line of verse 3 was not located.
 
-# Scan check: in line 3 a small "D" is handwritten touching the top of "ನಮ್ಮ". It is read as a chord, but it is fused with the print.
 {start_of_chorus}
-[Em]ನಮ್ಮ ಯೇಸು ನಮ್ಮ ಕರ್ತ
-ಬಡವ[G]ರ ಮನೆ[D]ಯಲ್ಲಿ ಜನಿಸಿದ (2)
-[Em]ಜನಿಸಿ [Am]ಬಂದನೋ ನ[D]ಮ್ಮ ಲೋ[Em]ಕದ ರಕ್ಷಕನು.
+[Eb]ನಮ್ಮ ಯೇಸು ನಮ್ಮ ಕರ್ತ
+[Eb]ಬಡವ[Ab]ರ ಮನೆಯಲ್ಲಿ ಜನಿಸಿ[Bb]ದ (2)
+ಜನಿಸಿ ಬಂದನೋ ನಮ್ಮ ಲೋಕದ ರಕ್ಷಕನು.
 {end_of_chorus}
 
 {start_of_verse}
-ಐದು ರೊಟ್ಟಿ ಎರಡು ಮೀನು
-ಐದು ಸಾವಿರ ಜನರಿಗೆ
-ಉಣ್ಣ ಬಡಿಸಿದನೋ ನಮ್ಮ ಲೋಕದ ರಕ್ಷಕ
+[Bb]ಐದು ರೊಟ್ಟಿ ಎರಡು ಮೀ[Eb]ನು
+[Eb]ಐದು [Cm]ಸಾವಿರ ಜನರಿ[Ab]ಗೆ
+[Bb]ಉಣ್ಣ ಬಡಿಸಿದನೋ ನಮ್ಮ [Ab]ಲೋಕದ ರಕ್ಷ[Eb]ಕ
 {end_of_verse}
 {chorus: ನಮ್ಮ ಯೇಸು}
 
 {start_of_verse}
-ಕುರುಡರಿಗೆ ಕಣ್ಣು ಕೊಟ್ಟನು
-ಆ ಕುಂಟರಿಗೆ ಕಾಲು ಕೊಟ್ಟಾನೂ
-ಸ್ವಸ್ಥವ ಮಾಡಿದನೋ ನಮ್ಮ ಲೋಕದ ರಕ್ಷಕ
+[Eb]ಕುರುಡರಿಗೆ ಕಣ್ಣು ಕೊಟ್ಟನು
+[Eb]ಆ ಕುಂಟರಿಗೆ [Ab]ಕಾಲು ಕೊಟ್ಟಾ[Bb]ನೂ
+[Ab]ಸ್ವಸ್ಥವ ಮಾಡಿದನೋ ನಮ್ಮ [Bb]ಲೋಕದ ರಕ್ಷಕ
 {end_of_verse}
 {chorus: ನಮ್ಮ ಯೇಸು}
 
 {start_of_verse}
-ಅವ್ವ ಅವ್ವ ಎಂಥಾ ಪ್ರೀತಿ
+[Eb]ಅವ್ವ ಅವ್ವ ಎಂಥಾ ಪ್ರೀತಿ
 ಶಿಲುಬೆಯ ಮೇಲೆ ತೋರ‍್ಯಾನು
-ಗೊತ್ತಿಲ್ವೆನವ್ವ ನಮ್ಮ ಲೋಕದ ರಕ್ಷಕ
+[Eb]ಗೊತ್ತಿಲ್ವೆ[Ab]ನವ್ವ ನಮ್ಮ [Eb]ಲೋಕದ ರಕ್ಷಕ
 {end_of_verse}
 {chorus: ನಮ್ಮ ಯೇಸು}

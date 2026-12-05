@@ -1,26 +1,30 @@
 {title: ಯೇಸು ನಾಮ ಮಹೋನ್ನತ ನಾಮ}
+{key: D}
+# Chord source: https://www.youtube.com/watch?v=B18PSq8ZM4Y
+# Chord Helper draft in D. The chorus returns after each verse. Its second and last lines resolve A to D on all six passes.
+# The verses have only one or two matches per line. Check verse 2 at 2:06 and the final verse at 3:05.
 
 {start_of_chorus}
-ಯೇಸು ನಾಮ ಮಹೋನ್ನತ ನಾಮ
-ಪ್ರಭು ಯೇಸು ನಾಮ ಅತ್ಯಂತ ಮಧುರ
-ಯೇಸು ನಾಮ ಎಷ್ಟೋ ಶ್ರೇಷ್ಠ
-ನಮ್ಮ ಯೇಸು ನಾಮ ಮಹಿಮೆಯುಳ್ಳದ್ದು.
+[D]ಯೇಸು ನಾ[G]ಮ ಮಹೋನ್ನತ [D]ನಾಮ
+[D]ಪ್ರಭು ಯೇ[A]ಸು ನಾಮ ಅತ್ಯಂತ ಮಧು[D]ರ
+[D]ಯೇಸು ನಾ[G]ಮ ಎಷ್ಟೋ ಶ್ರೇ[D]ಷ್ಠ
+[D]ನಮ್ಮ ಯೇಸು ನಾ[A]ಮ ಮಹಿಮೆಯುಳ್ಳ[D]ದ್ದು.
 {end_of_chorus}
 
 {start_of_verse}
-ಬಡತನವಿದ್ದರೂ ಐಶ್ವರ್ಯವಿದ್ದರೂ
-ಸೈತಾನ ಯುಕ್ತಿಗಿಂತಲೂ ಶ್ರೀ ಯೇಸು ಶಕ್ತಿ ಹೆಚ್ಚು.
+[D]ಬಡತನ[G]ವಿದ್ದರೂ ಐಶ್ವರ್ಯ[D]ವಿದ್ದರೂ
+[D]ಸೈ[A]ತಾನ ಯುಕ್ತಿ[G]ಗಿಂತಲೂ ಶ್ರೀ [A]ಯೇಸು ಶಕ್ತಿ [D]ಹೆಚ್ಚು.
 {end_of_verse}
 {chorus: ಅಹಾ..ಯೇಸು}
 
 {start_of_verse}
-ಇಹಲೋಕದಲ್ಲಿಯೂ ಪರಲೋಕದಲ್ಲಿಯೂ
-ಎಲ್ಲೆಲ್ಲಿ ನೋಡಿದರೂ ಶ್ರೀ ಯೇಸು ಶಕ್ತಿ ಹೆಚ್ಚು.
+[D]ಇಹಲೋಕ[G]ದಲ್ಲಿಯೂ ಪರಲೋಕ[D]ದಲ್ಲಿಯೂ
+[D]ಎ[A]ಲ್ಲೆಲ್ಲಿ ನೋಡಿದರೂ ಶ್ರೀ ಯೇಸು ಶ[D]ಕ್ತಿ ಹೆಚ್ಚು.
 {end_of_verse}
 {chorus: ಅಹಾ..ಯೇಸು}
 
 {start_of_verse}
-ಸ್ತುತಿಸುವೆವು ಭಜಿಸುವೆವು
-ವಿಶ್ವಾಸದಿಂದ ಸೇವಿಸುವೆವು
+[D]ಸ್ತುತಿಸುವೆ[G]ವು [A]ಭಜಿಸುವೆವು
+[D]ವಿ[A]ಶ್ವಾಸದಿಂದ ಸೇವಿಸುವೆ[D]ವು
 {end_of_verse}
 {chorus: ಅಹಾ..ಯೇಸು}

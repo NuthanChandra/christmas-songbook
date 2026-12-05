@@ -1,31 +1,36 @@
 {title: ಶ್ರೀ ಯೇಸು ನಾಮ}
+{key: Cm}
+{capo: 3}
+# Chord source: https://www.youtube.com/watch?v=v1ZdWgHaKwc
+# Chord Helper draft in Cm. Use Am shapes with capo 3. Six of nine passes hold Cm on the title; the other two chorus lines are unresolved.
+# The recording matches parts of verses 1, 2 and 3. The first words of verse 2 also matched in the intro, and verse 4 was not located.
 
 {start_of_chorus}
-ಶ್ರೀ ಯೇಸು ನಾಮ
+[Cm]ಶ್ರೀ ಯೇಸು ನಾಮ
 ಅತಿಶಯ ನಾಮ
 ಪಾಪಿಗೆ ಇಂಪಾದ ನಾಮ
 {end_of_chorus}
 
 {start_of_verse}
-ಪಾಪ ಪರಿಹಾರಕ್ಕಾಗಿ ಪಾಪಿಗಳ ಹುಡುಕಿ
-ಧರಣಿಗೆ ಬಂದ ನಾಮ ಪಾಪ ರಹಿತ ಜೀವಿತದ
-ಮಾದರಿಯ ತೋರಿಸಿದ ಪರಿಶುದ್ಧ ಪುಣ್ಯನಾಮ
+[Cm]ಪಾಪ ಪರಿಹಾರಕ್ಕಾಗಿ [Bb]ಪಾಪಿಗಳ [F]ಹುಡು[Fm]ಕಿ
+[Fm]ಧರಣಿಗೆ ಬಂದ ನಾ[Cm]ಮ ಪಾಪ ರಹಿತ ಜೀವಿತದ
+[Cm]ಮಾದರಿಯ [Eb]ತೋರಿಸಿ[Cm]ದ ಪರಿಶುದ್ಧ ಪುಣ್ಯನಾ[Eb]ಮ
 {end_of_verse}
 {chorus: ಅ..ಅ..ಶ್ರೀ ಯೇಸು}
 
 {start_of_verse}
 ಎಲ್ಲಾ ನಾಮದಲ್ಲಿಯೂ ಮೇಲಾದ ನಾಮ
 ಯೇಸುವಿನ ದಿವ್ಯ ನಾಮ ಸರ್ವಜನರೆಲ್ಲಾ
-ಅಡ್ಡಬಿದ್ದು ಸ್ತೋತ್ರ ಮಾಡಿ
-ಹರ್ಷದಿಂದ ಹಾಡುವ ನಾಮ.
+[Eb]ಅಡ್ಡಬಿದ್ದು ಸ್ತೋತ್ರ ಮಾಡಿ
+[Fm]ಹರ್ಷದಿಂದ [Gm]ಹಾಡುವ ನಾ[Cm]ಮ.
 {end_of_verse}
 {chorus: ಅ..ಅ..ಶ್ರೀ ಯೇಸು}
 
 {start_of_verse}
-ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಪಾಪ ನನ್ನಿಂದ ತೆಗೆಯಲು
-ನನಗಾಗಿ ಬಂದ ನಾಮ ಅನ್ಯನೆಂದು ತಳ್ಳದೆನ್ನ
-ಧನ್ಯನಾಗಿ ಮಾಡಲು ಬಂದ
-ಉನ್ನತನ ಪುಣ್ಯ ನಾಮ.
+[Cm]ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಪಾಪ ನನ್ನಿಂದ ತೆಗೆಯಲು
+[Eb]ನನಗಾಗಿ ಬಂದ ನಾಮ [Cm]ಅನ್ಯನೆಂದು ತಳ್ಳದೆನ್ನ
+[Eb]ಧನ್ಯನಾಗಿ ಮಾಡಲು ಬಂದ
+[Fm]ಉನ್ನತನ [G]ಪುಣ್ಯ ನಾ[Cm]ಮ.
 {end_of_verse}
 {chorus: ಅ..ಅ..ಶ್ರೀ ಯೇಸು}
 

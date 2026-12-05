@@ -1,9 +1,13 @@
 {title: ಮಹಿಮೆ ಮಹಿಮೆ ಸದಾ ಆತನಿಗೆ}
+{key: C}
+# Chord source: https://www.youtube.com/watch?v=vo0al_EMjpw
+# Chord Helper draft in C. The bridge returns between the verses and after the final chorus. Its three lines and the first two chorus lines have no agreed placement.
+# At 3:08, verse 2 begins. Both passes of its second line agree on Am, Dm, G; the other verse 2 lines split.
 
 {start_of_chorus}
 ಮಹಿಮೆ ಮಹಿಮೆ ಸದಾ ಆತನಿಗೆ ಯೇಸು
 ರಾಜನಿಗೆಂದಿಗಾಗಲಿ ರಕ್ಷಣಾನಂದವ ನೀಡಿದ ಕರ್ತನ
-ಎಂದೆಂದೂ ಹಾಡಿ ಕೊಂಡಾಡುವೆ.
+[C]ಎಂದೆಂದೂ ಹಾ[G]ಡಿ ಕೊಂಡಾಡು[C]ವೆ.
 {end_of_chorus}
 
 {start_of_bridge}
@@ -13,14 +17,14 @@
 {end_of_bridge}
 
 {start_of_verse}
-ಕುರುಡನಾಗಿದ್ದೆ ಕರುಣೆ ತೋರಿದಿ ಪರಮ
-ದೃಷ್ಟಿಯ ನೀಡಿದಿ ಕರುಣಾಸಾಗರ ಪಾಪಿಯ
-ರಕ್ಷಿಸ ಧರೆಗಿಳಿದು ನೀ ಬಂದವನೇ.
+[G]ಕುರು[C]ಡನಾಗಿದ್ದೆ ಕರುಣೆ ತೋರಿ[Am]ದಿ ಪರ[Dm]ಮ
+[Dm]ದೃಷ್ಟಿಯ ನೀಡಿ[G]ದಿ ಕರು[C]ಣಾಸಾಗರ ಪಾಪಿ[F]ಯ
+[F]ರಕ್ಷಿ[C]ಸ ಧರೆ[Dm]ಗಿಳಿದು ನೀ [G]ಬಂದವ[C]ನೇ.
 {end_of_verse}
 
 {start_of_verse}
-ಜೀವಮಾರ್ಗದೊಳು ಹೋಗುವೆ ಹೋಗುವೆ
-ಯೇಸು ರಾಜನ ಹಿಂದೆ ಹೋಗುವೆ
-ಭಾಗ್ಯ ಕಾನಾನಿಗೆ ಸೇರುವವರೆಗೆ
-ಸದಾ ಆತನ ಹಿಂದೆ ಹೋಗುವೆ.
+[G]ಜೀವ[C]ಮಾರ್ಗದೊಳು ಹೋಗುವೆ ಹೋಗು[Am]ವೆ
+[Am]ಯೇಸು [Dm]ರಾಜನ ಹಿಂದೆ ಹೋಗು[G]ವೆ
+[C]ಭಾಗ್ಯ ಕಾನಾನಿಗೆ ಸೇರು[F]ವವರೆ[C]ಗೆ
+[C]ಸದಾ [Dm]ಆತನ [G]ಹಿಂದೆ ಹೋಗು[C]ವೆ.
 {end_of_verse}

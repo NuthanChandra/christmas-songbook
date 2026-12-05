@@ -1,24 +1,29 @@
 {title: ಯೇಸು ಪ್ರೀತಿಸುತ್ತಾನೆ}
+{key: C#m}
+{capo: 4}
+# Chord source: https://www.youtube.com/watch?v=xodgZa2Q7To
+# Chord Helper draft in C#m. Use Am shapes with capo 4. The opening line received the same reading on three of five passes; the second chorus line split.
+# The three verses follow the printed order. Every verse opens on C#m on both passes. Check the second lines of verses 2 and 3, where the passes differ.
 
 {start_of_chorus}
-ಯೇಸು ಪ್ರೀತಿಸುತ್ತಾನೆ ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತಾನೆ
+[C#m]ಯೇಸು ಪ್ರೀತಿಸುತ್ತಾನೆ ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತಾ[B]ನೆ
 ನಿನಗಾಗಿಯೇ ಸ್ವಪ್ರಾಣವ ಅರ್ಪಿಸಿ ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತಾನೆ
 {end_of_chorus}
 
 {start_of_verse}
-ನಿನ್ನ ಸಮಸ್ಯೆ ಏನಿದ್ದರೂ ಚಿಂತೆಯಲ್ಲಿಯೇ
-ಮುಳುಗಿದ್ದರೂ ಯೇಸುವು ನಿನಗೆ ವಿಶೇಷ
-ಪರಿಹಾರ ಮಾಡುವನು.
+[C#m]ನಿನ್ನ ಸಮಸ್ಯೆ ಏನಿದ್ದರೂ ಚಿಂತೆಯಲ್ಲಿಯೇ
+[C#m]ಮುಳುಗಿದ್ದರೂ ಯೇಸುವು [F#m]ನಿನಗೆ [G#]ವಿಶೇಷ
+[G#]ಪರಿಹಾರ ಮಾಡು[C#m]ವನು.
 {end_of_verse}
 
 {start_of_verse}
-ನಿನ್ನಲ್ಲಿ ಅನೇಕ ಕಷ್ಟಗಳು ಸಹಿಸಿಕೊಳ್ಳದ
-ದುಃಖಗಳು ಸ್ವಾಮಿಯು ನಿನಗೆ ಅಪಾರ
-ಸಹಾಯ ಮಾಡುವನು.
+[C#m]ನಿನ್ನಲ್ಲಿ ಅನೇಕ ಕಷ್ಟಗಳು ಸಹಿಸಿಕೊಳ್ಳದ
+[C#m]ದುಃಖಗಳು ಸ್ವಾಮಿಯು [F#m]ನಿನಗೆ [G#]ಅಪಾರ
+[G#]ಸಹಾಯ ಮಾಡುವ[C#m]ನು.
 {end_of_verse}
 
 {start_of_verse}
-ನಿನ್ನ ಪಾಪ ಎಷ್ಟಿದ್ದರೂ ಅಪರಾಧದಿಂದ
-ತುಂಬಿದ್ದರೂ ಪ್ರಭುವು ನಿನ್ನನ್ನು ಮನ್ನಿಸಿ
-ನೂತನ ಪಡಿಸುವನು.
+[C#m]ನಿನ್ನ ಪಾಪ ಎಷ್ಟಿದ್ದರೂ ಅಪರಾಧದಿಂದ
+[C#m]ತುಂಬಿದ್ದರೂ ಪ್ರಭುವು [F#m]ನಿನ್ನನ್ನು [G#]ಮನ್ನಿಸಿ
+[G#]ನೂತನ ಪಡಿಸುವನು.
 {end_of_verse}

@@ -1,8 +1,12 @@
 {title: ಜನಿಸಿದವ್‌ನಾರು ಗೋದಲಿಯೊಳು}
+{key: E}
+# Chord source: https://www.youtube.com/watch?v=QiFntbY2gVg
+# Chord Helper draft in E. The opening two lines return near 0:36 and 4:37. The other chorus lines split across repeats.
+# Verse 1 was not located. The partial matches for verse 2 occur out of printed order; its chords need a play-through.
 
 {start_of_chorus}
-ಜನಿಸಿದವ್‌ನಾರು ಗೋದಲಿಯೊಳು
-ವಿನಯದ ಶಿಶುವಾಗಿ
+[E]ಜನಿಸಿದವ್‌ನಾರು [G#m]ಗೋದಲಿಯೊಳು
+[B]ವಿನಯದ ಶಿಶುವಾ[E]ಗಿ
 ಅನುಪಮ ಸುಂದರ ಶಿಶುವಾಗಿಯೇ (2)
 ವಿನಯದಿ ಮೆರೆಯುತ ಶಾಂತಿಯ ಬೀರುತ
 {end_of_chorus}
@@ -18,9 +22,9 @@
 {chorus: ಜನಿಸಿದ}
 
 {start_of_verse}
-ಕರುಕಟ್ಟಿದ ಕೊಟ್ಟಿಗೆಯೊಳಗೆ (2)
-ಗುರುರಾಯ ತಾ ಜನಿಸ ಬಂದನು
+[E]ಕರುಕಟ್ಟಿದ ಕೊಟ್ಟಿಗೆಯೊಳಗೆ (2)
+[F#]ಗುರುರಾಯ ತಾ ಜನಿಸ ಬಂದ[E]ನು
 ಉರುತರ ದೀನತೆ ಧರೆಯೊಳು ಬೀರುತೆ (2)
-ಹರುಷವ ಮನದೊಳು ನಿರುತವು ನೀಡುತೆ (2)
+[G#m]ಹರುಷವ ಮನದೊಳು [E]ನಿರುತ[G#m]ವು [B]ನೀ[G#m]ಡುತೆ (2)
 {end_of_verse}
 {chorus: ಜನಿಸಿದ}
